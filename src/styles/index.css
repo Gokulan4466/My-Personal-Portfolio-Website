@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-soc-bg: #040812;
+  --color-soc-surface: #091324;
+  --color-soc-card: #0d1a30;
+  --color-soc-border: #1b2d4a;
+  --color-soc-green: #10b981;
+  --color-soc-cyan: #38bdf8;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #040812;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #040812;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(14, 116, 144, 0.22), transparent 70%),
+      radial-gradient(ellipse 60% 45% at 85% 20%, rgba(15, 23, 42, 0.75), transparent 70%);
+    color: #e2e8f0;
+    overflow-x: hidden;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom tactical scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05070b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1b283f;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #06b6d4;
+}
+
+/* Subtle SOC grid overlay */
+.soc-grid-bg {
+  background-image:
+    radial-gradient(circle, rgba(56, 189, 248, 0.16) 1px, transparent 1px),
+    linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Tasteful glassmorphism card */
+.soc-glass {
+  background: linear-gradient(155deg, rgba(13, 25, 46, 0.84), rgba(6, 13, 26, 0.94));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(56, 189, 248, 0.14);
+  box-shadow:
+    0 12px 38px -14px rgba(2, 6, 18, 0.85),
+    inset 0 1px 0 0 rgba(125, 211, 252, 0.09);
+}
+
+.soc-glass-hover {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.soc-glass-hover:hover {
+  border-color: rgba(56, 189, 248, 0.38);
+  box-shadow:
+    0 16px 42px -14px rgba(14, 165, 233, 0.22),
+    inset 0 1px 0 0 rgba(56, 189, 248, 0.18);
+}
+
+/* Subtle terminal scanline texture */
+.terminal-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.015) 0px,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Tactile bubble ripple on click / touch */
+@keyframes cyber-bubble-expand {
+  0% {
+    transform: scale(0.06);
+    opacity: 0.85;
+  }
+  55% {
+    opacity: 0.42;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.cyber-bubble-ripple {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.48) 0%,
+    rgba(16, 185, 129, 0.28) 46%,
+    rgba(56, 189, 248, 0) 74%
+  );
+  box-shadow: inset 0 0 0 1.5px rgba(56, 189, 248, 0.45);
+  animation: cyber-bubble-expand 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Refined tactile press & hover micro-interaction for interactive controls */
+button:not(:disabled),
+a[href],
+[data-interactive="true"] {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
+}
+
+button:not(:disabled):active,
+a[href]:active,
+[data-interactive="true"]:active {
+  transform: scale(0.975);
+}
