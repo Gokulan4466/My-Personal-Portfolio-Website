@@ -1,4 +1,7 @@
-import { handleContactSubmission } from '../server/contactHandler.js';
+import {
+  handleContactSubmission,
+  isContactDeliveryConfigured,
+} from '../server/contactHandler.js';
 
 interface VercelRequest {
   method?: string;
@@ -13,11 +16,18 @@ interface VercelResponse {
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  if (req.method === 'GET') {
+    return res.status(200).json({
+      ok: true,
+      configured: isContactDeliveryConfigured(process.env),
+    });
+  }
+
   if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
+    res.setHeader('Allow', 'GET, POST');
     return res.status(405).json({
       ok: false,
-      error: 'Method not allowed. Use POST.',
+      error: 'Method not allowed. Use GET or POST.',
     });
   }
 

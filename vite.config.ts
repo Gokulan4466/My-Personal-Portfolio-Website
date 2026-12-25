@@ -3,7 +3,10 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
-import { handleContactSubmission } from './server/contactHandler';
+import {
+  handleContactSubmission,
+  isContactDeliveryConfigured,
+} from './server/contactHandler';
 
 function readJsonBody(req: IncomingMessage): Promise<unknown> {
   return new Promise((resolve, reject) => {
@@ -31,10 +34,23 @@ function localContactApiPlugin(mode: string): Plugin {
         async (req: IncomingMessage, res: ServerResponse) => {
           res.setHeader('Content-Type', 'application/json');
 
+          if (req.method === 'GET') {
+            res.statusCode = 200;
+            res.end(
+              JSON.stringify({
+                ok: true,
+                configured: isContactDeliveryConfigured(env),
+              }),
+            );
+            return;
+          }
+
           if (req.method !== 'POST') {
             res.statusCode = 405;
-            res.setHeader('Allow', 'POST');
-            res.end(JSON.stringify({ ok: false, error: 'Method not allowed. Use POST.' }));
+            res.setHeader('Allow', 'GET, POST');
+            res.end(
+              JSON.stringify({ ok: false, error: 'Method not allowed. Use GET or POST.' }),
+            );
             return;
           }
 

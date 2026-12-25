@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   AlertCircle,
@@ -34,6 +34,7 @@ type SubmitStatus =
   | { state: 'idle' }
   | { state: 'submitting' }
   | { state: 'success'; message: string }
+  | { state: 'mailto-opened'; message: string; href: string }
   | { state: 'error'; message: string };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -55,6 +56,16 @@ function validateForm(values: FormState): FormErrors {
   return errors;
 }
 
+function buildMailtoHref(values: FormState): string {
+  const subject = values.subject.trim() || 'Cybersecurity Portfolio Inquiry';
+  const bodyLines = values.message.trim()
+    ? `Name: ${values.name.trim()}\nReply-To: ${values.email.trim()}\n\n${values.message.trim()}`
+    : '';
+  return `mailto:${profileConfig.contact.email}?subject=${encodeURIComponent(
+    subject,
+  )}&body=${encodeURIComponent(bodyLines)}`;
+}
+
 export function ContactSection() {
   const prefersReducedMotion = useReducedMotion();
   const [form, setForm] = useState<FormState>({
@@ -66,6 +77,22 @@ export function ContactSection() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<SubmitStatus>({ state: 'idle' });
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [serverConfigured, setServerConfigured] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/contact')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { configured?: boolean } | null) => {
+        if (active) setServerConfigured(Boolean(data?.configured));
+      })
+      .catch(() => {
+        if (active) setServerConfigured(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -99,6 +126,20 @@ export function ContactSection() {
     }
 
     setErrors({});
+    const mailtoHref = buildMailtoHref(form);
+
+    // If server email credentials are not configured yet, open a pre-filled email draft
+    // directly so visitors can always send messages to Gokulan without hitting a 503 error.
+    if (serverConfigured === false) {
+      window.location.href = mailtoHref;
+      setStatus({
+        state: 'mailto-opened',
+        href: mailtoHref,
+        message: `Prepared your message in your default email app addressed to ${profileConfig.contact.email}. Click Send in your email client to deliver it.`,
+      });
+      return;
+    }
+
     setStatus({ state: 'submitting' });
 
     try {
@@ -120,6 +161,17 @@ export function ContactSection() {
       };
 
       if (!response.ok || !payload.ok) {
+        if (response.status === 503) {
+          setServerConfigured(false);
+          window.location.href = mailtoHref;
+          setStatus({
+            state: 'mailto-opened',
+            href: mailtoHref,
+            message: `Server email delivery is not configured yet, so your message draft was opened in your email app for ${profileConfig.contact.email}. Click Send in your mail client to deliver it.`,
+          });
+          return;
+        }
+
         setStatus({
           state: 'error',
           message:
@@ -137,21 +189,16 @@ export function ContactSection() {
       });
       setForm({ name: '', email: '', subject: '', message: '' });
     } catch {
+      window.location.href = mailtoHref;
       setStatus({
-        state: 'error',
-        message:
-          'Unable to reach the server contact endpoint. Use the Email Me button to contact Gokulan directly.',
+        state: 'mailto-opened',
+        href: mailtoHref,
+        message: `Could not reach the server endpoint, so your message draft was prepared in your email app for ${profileConfig.contact.email}.`,
       });
     }
   };
 
-  const mailtoFallbackHref = `mailto:${profileConfig.contact.email}?subject=${encodeURIComponent(
-    form.subject.trim() || 'Cybersecurity Portfolio Inquiry',
-  )}&body=${encodeURIComponent(
-    form.message.trim()
-      ? `From: ${form.name.trim()} (${form.email.trim()})\n\n${form.message.trim()}`
-      : '',
-  )}`;
+  const mailtoFallbackHref = buildMailtoHref(form);
 
   return (
     <section id="contact" className="relative py-20 sm:py-24">
@@ -271,7 +318,7 @@ export function ContactSection() {
             </div>
           </motion.div>
 
-          {/* Optional Server-Backed Message Form */}
+          {/* Message Form (Auto-switches between Server API & Direct Email Draft) */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -346,7 +393,7 @@ export function ContactSection() {
                   required
                   value={form.subject}
                   onChange={handleChange}
-                  placeholder="Internship inquiry, security project, or collaboration"
+                  placeholder="Internship inquiry, security discussion, or collaboration"
                   aria-invalid={Boolean(errors.subject)}
                   className="w-full rounded-xl border border-slate-800 bg-[#070f1d] px-4 py-3 text-sm text-slate-100 placeholder:text-slate-600 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20"
                 />
@@ -393,6 +440,26 @@ export function ContactSection() {
                 </div>
               )}
 
+              {status.state === 'mailto-opened' && (
+                <div
+                  role="status"
+                  className="space-y-2 rounded-xl border border-sky-400/40 bg-sky-500/10 p-3.5 text-sm text-sky-100"
+                >
+                  <div className="flex items-start gap-2.5">
+                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />
+                    <span>{status.message}</span>
+                  </div>
+                  <div className="pl-6">
+                    <a
+                      href={status.href}
+                      className="inline-flex items-center gap-1.5 font-mono text-xs text-sky-300 underline underline-offset-4 hover:text-sky-200"
+                    >
+                      <span>Click here if your email app did not open automatically</span>
+                    </a>
+                  </div>
+                </div>
+              )}
+
               {status.state === 'error' && (
                 <div
                   role="alert"
@@ -416,9 +483,9 @@ export function ContactSection() {
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                 <p className="font-mono text-[11px] text-slate-500">
-                  Submits to <code className="text-slate-400">/api/contact</code> (requires{' '}
-                  <code className="text-slate-400">RESEND_API_KEY</code> or{' '}
-                  <code className="text-slate-400">SMTP_*</code> in Vercel env).
+                  {serverConfigured
+                    ? 'Direct server email delivery active via /api/contact.'
+                    : 'Opens a pre-filled email to gokulanv200610@gmail.com (or set RESEND_API_KEY / SMTP_* on Vercel for background delivery).'}
                 </p>
 
                 <button
@@ -434,7 +501,9 @@ export function ContactSection() {
                   ) : (
                     <>
                       <Send className="h-4 w-4" aria-hidden="true" />
-                      <span>Send Message</span>
+                      <span>
+                        {serverConfigured === false ? 'Send via Email App' : 'Send Message'}
+                      </span>
                     </>
                   )}
                 </button>

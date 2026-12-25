@@ -85,6 +85,14 @@ function buildEmailHtml(data: ContactPayload): string {
   `;
 }
 
+export function isContactDeliveryConfigured(env: ContactEnv): boolean {
+  const hasResend = Boolean(env.RESEND_API_KEY?.trim());
+  const hasSmtp = Boolean(
+    env.SMTP_HOST?.trim() && env.SMTP_USER?.trim() && env.SMTP_PASS?.trim(),
+  );
+  return hasResend || hasSmtp;
+}
+
 export async function handleContactSubmission(
   rawBody: unknown,
   env: ContactEnv,
