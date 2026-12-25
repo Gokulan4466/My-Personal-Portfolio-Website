@@ -23,8 +23,8 @@ export function NotFoundPage({ attemptedPath, onReturnHome }: NotFoundPageProps)
         </h1>
         <p className="mt-3 text-base leading-relaxed text-slate-400">
           The requested path does not exist on {profileConfig.fullName}&apos;s cybersecurity
-          portfolio. Return to the main page to explore projects, technical skills, credentials,
-          and contact channels.
+          portfolio. Return to the main page to explore technical skills, credentials, learning
+          journey, and contact channels.
         </p>
 
         <div className="mt-6 overflow-hidden rounded-xl border border-slate-800 bg-[#070f1d] p-4 font-mono text-xs">

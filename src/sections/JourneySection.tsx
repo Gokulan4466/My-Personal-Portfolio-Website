@@ -11,7 +11,7 @@ export function JourneySection() {
     <section id="journey" className="relative py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="05 // Learning Trajectory"
+          eyebrow="04 // Learning Trajectory"
           title="Cybersecurity Learning Journey"
           subtitle="A chronological overview of academic engineering, security tool exploration, hands-on practice, and long-term cybersecurity goals."
         />

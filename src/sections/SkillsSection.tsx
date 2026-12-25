@@ -30,7 +30,7 @@ export function SkillsSection() {
     <section id="skills" className="relative py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="03 // Technical Skills"
+          eyebrow="02 // Technical Skills"
           title="Skills &amp; Security Tooling"
           subtitle="Grouped across programming, operating systems, networking, cybersecurity concepts, security tools, and development—without inflated percentage bars."
         />

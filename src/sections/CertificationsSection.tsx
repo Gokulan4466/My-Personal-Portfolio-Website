@@ -11,7 +11,7 @@ export function CertificationsSection() {
     <section id="certifications" className="relative py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="04 // Credentials &amp; Growth"
+          eyebrow="03 // Credentials &amp; Growth"
           title="Certifications, Courses &amp; Achievements"
           subtitle="Verified academic foundation alongside structured placeholders ready for future certifications, hackathons, and technical workshops."
         />

@@ -4,7 +4,6 @@ import { Terminal as TerminalIcon, Trash2 } from 'lucide-react';
 import { SectionHeader } from '../components/SectionHeader';
 import { journeyData } from '../data/journey';
 import { profileConfig } from '../data/profile';
-import { projectsData } from '../data/projects';
 import { skillCategories, skillsData } from '../data/skills';
 
 interface TerminalLine {
@@ -15,7 +14,6 @@ interface TerminalLine {
 
 const AVAILABLE_COMMANDS = [
   'whoami',
-  'projects',
   'skills',
   'education',
   'journey',
@@ -33,7 +31,7 @@ const INITIAL_LINES: TerminalLine[] = [
   {
     id: 2,
     kind: 'output',
-    text: 'Type "help" or select a quick command to inspect profile, projects, skills, and education.',
+    text: 'Type "help" or select a quick command to inspect profile, skills, and education.',
   },
   { id: 3, kind: 'command', text: 'whoami' },
   { id: 4, kind: 'accent', text: profileConfig.fullName },
@@ -96,7 +94,6 @@ export function TerminalSection() {
       case 'help': {
         response.push({ kind: 'accent', text: 'Available portfolio explorer commands:' });
         response.push({ kind: 'output', text: '  whoami      - Display identity and role' });
-        response.push({ kind: 'output', text: '  projects    - View VulnShield AI and project entries' });
         response.push({ kind: 'output', text: '  skills      - List categorized technical skills' });
         response.push({ kind: 'output', text: '  education   - Show academic degree and institution' });
         response.push({ kind: 'output', text: '  journey     - Summarize learning milestones' });
@@ -112,21 +109,6 @@ export function TerminalSection() {
           kind: 'output',
           text: `Location: ${profileConfig.contact.location}`,
         });
-        break;
-      }
-
-      case 'projects': {
-        response.push({ kind: 'accent', text: '[PROJECTS]' });
-        for (const proj of projectsData) {
-          response.push({
-            kind: 'output',
-            text: `• ${proj.title} — ${proj.subtitle}`,
-          });
-          response.push({
-            kind: 'output',
-            text: `  Status: ${proj.implementationStatus}`,
-          });
-        }
         break;
       }
 
@@ -227,9 +209,9 @@ export function TerminalSection() {
     <section id="terminal" className="relative py-20 sm:py-24">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="06 // Interactive Explorer"
+          eyebrow="05 // Interactive Explorer"
           title="Portfolio CLI Explorer"
-          subtitle="Quickly browse Gokulan's profile, VulnShield AI overview, technical skills, and contact links via a lightweight read-only command bar."
+          subtitle="Quickly browse Gokulan's profile, technical skills, education, and contact links via a lightweight read-only command bar."
           align="center"
         />
 
@@ -359,7 +341,7 @@ export function TerminalSection() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder='Enter command (e.g. "projects", "skills", "help")...'
+              placeholder='Enter command (e.g. "skills", "education", "help")...'
               autoComplete="off"
               spellCheck={false}
               className="w-full bg-transparent text-slate-100 placeholder:text-slate-600 focus:outline-none"

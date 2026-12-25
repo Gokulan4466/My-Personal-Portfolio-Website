@@ -66,10 +66,10 @@ export function HeroSection() {
           {/* Primary Action Buttons */}
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <a
-              href="#projects"
+              href="#skills"
               className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-blue-500/20 hover:-translate-y-0.5 hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
             >
-              <span>View My Projects</span>
+              <span>Explore Technical Skills</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
 
@@ -186,10 +186,10 @@ export function HeroSection() {
               </div>
               <div className="rounded-xl border border-slate-800/70 bg-[#070f1d]/80 p-3">
                 <dt className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                  Featured Build
+                  Department
                 </dt>
                 <dd className="mt-1 font-medium text-sky-300">
-                  VulnShield AI
+                  Computer Science Engineering
                 </dd>
               </div>
               <div className="col-span-2 rounded-xl border border-slate-800/70 bg-[#070f1d]/80 p-3">

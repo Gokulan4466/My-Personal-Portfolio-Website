@@ -1,6 +1,6 @@
 # Gokulan V — Cybersecurity Portfolio Website
 
-Personal cybersecurity portfolio for **Gokulan V** (B.E. Computer Science Engineering — III Year, SNS College of Engineering, Coimbatore), highlighting **VulnShield AI**, technical skills, certifications/credentials, learning trajectory, and direct contact channels.
+Personal cybersecurity portfolio for **Gokulan V** (B.E. Computer Science Engineering — III Year, SNS College of Engineering, Coimbatore), showcasing technical skills, credentials, learning trajectory, and direct contact channels.
 
 ## Tech Stack
 
@@ -8,7 +8,7 @@ Personal cybersecurity portfolio for **Gokulan V** (B.E. Computer Science Engine
 - **Contact API:** Vercel Serverless Function (`api/contact.ts`) + local Vite dev middleware (`server/contactHandler.ts`) supporting **Resend** or **SMTP (Nodemailer)**
 - **Deployment:** Configured for **Vercel** (`vercel.json` with strict security headers and SPA routing)
 
-## Project Structure
+## Folder Structure
 
 ```text
 api/
@@ -17,22 +17,21 @@ public/
   favicon.svg
   robots.txt
   sitemap.xml
-  images/                # Profile portrait & project architecture previews
+  images/                # Profile portrait & OG preview
   resume/                # Editable resume placeholder PDF
 server/
   contactHandler.ts      # Input validation & email delivery handler
 src/
-  components/            # Navbar, Footer, ProjectDetailModal, CyberBackground, etc.
+  components/            # Navbar, Footer, CyberBackground, ClickRippleLayer, etc.
   data/                  # Centralized editable config files
     profile.ts           # Profile, bio, career objective, education, contact
-    projects.ts          # VulnShield AI & editable project slots
     skills.ts            # Categorized programming, OS, networking, security & dev skills
     certifications.ts    # Academic foundation & editable certification/achievement slots
     journey.ts           # Learning journey milestones
     navigation.ts        # Top navigation items
   hooks/                 # Custom hooks (typing effect, scroll-spy active section)
   pages/                 # HomePage & 404 NotFoundPage
-  sections/              # Hero, About, Projects, Skills, Certifications, Journey, Explorer, Contact
+  sections/              # Hero, About, Skills, Certifications, Journey, Explorer, Contact
   styles/                # Global Tailwind v4 theme and dark navy glass surfaces
 ```
 
@@ -64,6 +63,5 @@ src/
 ## Customizing Content
 
 - **Profile & Resume:** Update `src/data/profile.ts` and replace `public/resume/Gokulan_V_Resume.pdf` with your finalized CV PDF.
-- **Projects:** Update `src/data/projects.ts` (including exact repository links and screenshots as modules are completed).
 - **Skills:** Update `src/data/skills.ts`.
 - **Certifications & Hackathons:** Add verified credentials, courses, workshops, and hackathons in `src/data/certifications.ts`.
