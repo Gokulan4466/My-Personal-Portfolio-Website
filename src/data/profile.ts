@@ -2,11 +2,11 @@ export interface ProfileConfig {
   fullName: string;
   heroName: string;
   professionalTitle: string;
-  extendedTitle: string;
   heroIntro: string;
   typingRoles: string[];
   aboutHeading: string;
-  aboutContent: string;
+  aboutParagraphs: string[];
+  careerObjective: string;
   education: {
     college: string;
     degree: string;
@@ -21,8 +21,6 @@ export interface ProfileConfig {
     heading: string;
     subheading: string;
     email: string;
-    phone: string;
-    phoneDisplay: string;
     location: string;
   };
   socialLinks: {
@@ -36,6 +34,8 @@ export interface ProfileConfig {
     isPlaceholderAvatar: boolean;
     resumeUrl: string;
     resumeFileName: string;
+    resumeIsPlaceholder: boolean;
+    resumePlaceholderNote: string;
   };
   terminalBanner: {
     host: string;
@@ -46,43 +46,43 @@ export interface ProfileConfig {
 
 /**
  * Centralized profile configuration for Gokulan V.
- * Edit values here to update the hero, about card, terminal output, contact details, and footer.
+ * Edit values here to update the hero, about section, explorer, contact details, and footer.
  */
 export const profileConfig: ProfileConfig = {
   fullName: 'Gokulan V',
-  heroName: 'GOKULAN V',
+  heroName: 'Gokulan V',
   professionalTitle: 'Cybersecurity Student | Aspiring Cybersecurity Engineer',
-  extendedTitle:
-    'Cybersecurity Student | Aspiring Cybersecurity Engineer | Ethical Hacking Enthusiast',
   heroIntro:
-    'Passionate about cybersecurity, ethical hacking, and digital defense. Exploring vulnerabilities, strengthening security, and building a safer digital world.',
+    'Building practical cybersecurity skills through security projects, vulnerability analysis, ethical hacking labs, and secure system development. Passionate about understanding security threats, identifying vulnerabilities, and developing effective solutions to protect digital systems.',
   typingRoles: [
-    'Cybersecurity Enthusiast',
-    'Aspiring Cybersecurity Engineer',
-    'Ethical Hacking Learner',
-    'Security Researcher',
-    'Vulnerability Assessment Enthusiast',
+    'Vulnerability Assessment & Prioritization',
+    'Web Application & Network Security',
+    'Ethical Hacking Lab Practice',
+    'Secure System Development',
   ],
   aboutHeading: 'About Me',
-  aboutContent:
-    'I am a passionate Cybersecurity student interested in ethical hacking, network security, and vulnerability assessment. I enjoy exploring security challenges, identifying vulnerabilities, and learning new techniques to protect digital systems. I continuously enhance my technical skills through hands-on projects, cybersecurity tools, and hackathon experiences. My goal is to become a skilled cybersecurity professional and contribute to building a safer digital world.',
+  aboutParagraphs: [
+    'I am a III Year Bachelor of Engineering student in Computer Science Engineering at SNS College of Engineering, Coimbatore. Alongside core computer science coursework in operating systems, networks, and databases, I focus my learning on cybersecurity engineering and defensive system design.',
+    'My practical experience centers on vulnerability assessment, OWASP Top 10 web security analysis, network traffic inspection, and building security tooling such as VulnShield AI—an academic vulnerability management and prioritization platform designed to organize CVEs, risk scoring, and triage workflows.',
+    'Through hands-on lab practice with Linux, Nmap, Burp Suite, Wireshark, and OWASP ZAP, I am developing structured habits in identifying weaknesses, explaining security impact clearly, and supporting remediation. My goal is to grow into a skilled Cybersecurity Engineer contributing to vulnerability management, application security, and secure software engineering.',
+  ],
+  careerObjective:
+    'Become a skilled cybersecurity engineer with practical knowledge of vulnerability assessment, ethical hacking, network security, web application security, security analysis, and secure system development.',
   education: {
     college: 'SNS College of Engineering',
-    degree: 'Bachelor of Engineering (B.E.)',
-    shortDegree: 'B.E. Computer Science and Engineering',
-    department: 'Computer Science and Engineering',
+    degree: 'Bachelor of Engineering',
+    shortDegree: 'B.E. Computer Science Engineering',
+    department: 'Computer Science Engineering',
     academicYear: 'III Year',
     location: 'Coimbatore, Tamil Nadu, India',
-    shortLocation: 'Coimbatore, India',
-    domain: 'Cybersecurity',
+    shortLocation: 'Coimbatore, Tamil Nadu',
+    domain: 'Cybersecurity & Vulnerability Management',
   },
   contact: {
-    heading: "Let's Connect and Secure the Digital World",
+    heading: 'Get in Touch',
     subheading:
-      'Open to cybersecurity internships, collaborative security projects, hackathon teams, and technical discussions.',
+      'Open to cybersecurity internships, collaborative security engineering projects, and technical conversations.',
     email: 'gokulanv200610@gmail.com',
-    phone: '9150221853',
-    phoneDisplay: '+91 9150221853',
     location: 'Coimbatore, Tamil Nadu, India',
   },
   socialLinks: {
@@ -91,17 +91,19 @@ export const profileConfig: ProfileConfig = {
     email: 'mailto:gokulanv200610@gmail.com',
   },
   assets: {
-    // Replace with your personal portrait in public/images/ (e.g., '/images/gokulan-profile.jpg')
     profileImage: '/images/gokulan-profile.jpg',
-    profileImageAlt: 'Gokulan V — Cybersecurity Student & Aspiring Cybersecurity Engineer',
+    profileImageAlt: 'Gokulan V — Cybersecurity Student and Aspiring Cybersecurity Engineer',
     isPlaceholderAvatar: false,
-    // Replace public/resume/Gokulan_V_Resume.pdf with your finalized CV PDF anytime
+    // Replace public/resume/Gokulan_V_Resume.pdf with your finalized CV PDF before applications
     resumeUrl: '/resume/Gokulan_V_Resume.pdf',
-    resumeFileName: 'Gokulan_V_Resume.pdf',
+    resumeFileName: 'Gokulan_V_Resume_Template.pdf',
+    resumeIsPlaceholder: true,
+    resumePlaceholderNote:
+      'Editable resume template PDF included — replace public/resume/Gokulan_V_Resume.pdf with your finalized CV.',
   },
   terminalBanner: {
-    host: 'cybersecurity',
+    host: 'portfolio',
     user: 'gokulan',
-    statusLabel: 'SOC_WORKSPACE :: ACTIVE',
+    statusLabel: 'B.E. CSE (III Year) · SNS College of Engineering',
   },
 };

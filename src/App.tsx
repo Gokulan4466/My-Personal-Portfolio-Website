@@ -36,7 +36,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#040812] text-slate-100">
+      <div className="relative min-h-screen bg-[#060b16] text-slate-100">
         <BootLoader />
         <ClickRippleLayer />
         <CyberBackground />

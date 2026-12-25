@@ -5,12 +5,12 @@ import {
   Check,
   CheckCircle2,
   Copy,
+  ExternalLink,
   Github,
   Linkedin,
   Loader2,
   Mail,
   MapPin,
-  Phone,
   Send,
 } from 'lucide-react';
 import { SectionHeader } from '../components/SectionHeader';
@@ -124,7 +124,7 @@ export function ContactSection() {
           state: 'error',
           message:
             payload.error ??
-            'Unable to send message right now. Please try again or reach out directly via email.',
+            'Unable to send via server right now. Use the Email Me button to send directly.',
         });
         return;
       }
@@ -140,13 +140,13 @@ export function ContactSection() {
       setStatus({
         state: 'error',
         message:
-          'Network error while reaching the contact endpoint. You can send an email directly using the address on the left.',
+          'Unable to reach the server contact endpoint. Use the Email Me button to contact Gokulan directly.',
       });
     }
   };
 
   const mailtoFallbackHref = `mailto:${profileConfig.contact.email}?subject=${encodeURIComponent(
-    form.subject.trim() || 'Portfolio Inquiry',
+    form.subject.trim() || 'Cybersecurity Portfolio Inquiry',
   )}&body=${encodeURIComponent(
     form.message.trim()
       ? `From: ${form.name.trim()} (${form.email.trim()})\n\n${form.message.trim()}`
@@ -157,33 +157,33 @@ export function ContactSection() {
     <section id="contact" className="relative py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="05 // Establish Channel"
+          eyebrow="07 // Contact"
           title={profileConfig.contact.heading}
           subtitle={profileConfig.contact.subheading}
         />
 
         <div className="grid gap-8 lg:grid-cols-12">
-          {/* Contact Information Panel */}
+          {/* Direct Contact & Profile Actions */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45 }}
+            transition={{ duration: 0.4 }}
             className="space-y-4 lg:col-span-5"
           >
             <div className="soc-glass rounded-2xl p-6 sm:p-7">
               <h3 className="font-display text-lg font-semibold text-white">
-                Direct Contact Details
+                Direct Channels
               </h3>
               <p className="mt-1 text-sm text-slate-400">
-                Available for cybersecurity internships, technical projects, and security discussions.
+                Reach out directly via email or connect on LinkedIn and GitHub.
               </p>
 
               <div className="mt-6 space-y-3.5">
                 {/* Email */}
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-800/80 bg-[#080e1a]/90 p-3.5">
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-800/80 bg-[#070f1d]/90 p-3.5">
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-500/30 bg-cyan-500/10 text-cyan-300">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-500/10 text-sky-300">
                       <Mail className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
@@ -192,7 +192,7 @@ export function ContactSection() {
                       </p>
                       <a
                         href={profileConfig.socialLinks.email}
-                        className="block truncate text-sm font-medium text-slate-100 hover:text-cyan-300"
+                        className="block truncate text-sm font-medium text-slate-100 hover:text-sky-300"
                       >
                         {profileConfig.contact.email}
                       </a>
@@ -202,7 +202,7 @@ export function ContactSection() {
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1.5 font-mono text-[11px] text-slate-300 transition hover:border-cyan-500/40 hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1.5 font-mono text-[11px] text-slate-300 hover:border-sky-400/40 hover:text-sky-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
                   >
                     {copiedEmail ? (
                       <>
@@ -218,27 +218,9 @@ export function ContactSection() {
                   </button>
                 </div>
 
-                {/* Phone */}
-                <div className="flex items-center gap-3 rounded-xl border border-slate-800/80 bg-[#080e1a]/90 p-3.5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">
-                    <Phone className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
-                      Phone
-                    </p>
-                    <a
-                      href={`tel:${profileConfig.contact.phone}`}
-                      className="text-sm font-medium text-slate-100 hover:text-emerald-300"
-                    >
-                      {profileConfig.contact.phone}
-                    </a>
-                  </div>
-                </div>
-
                 {/* Location */}
-                <div className="flex items-center gap-3 rounded-xl border border-slate-800/80 bg-[#080e1a]/90 p-3.5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-500/30 bg-cyan-500/10 text-cyan-300">
+                <div className="flex items-center gap-3 rounded-xl border border-slate-800/80 bg-[#070f1d]/90 p-3.5">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-400/30 bg-blue-500/10 text-blue-300">
                     <MapPin className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <div>
@@ -252,36 +234,49 @@ export function ContactSection() {
                 </div>
               </div>
 
-              {/* Social Buttons */}
-              <div className="mt-6 grid grid-cols-2 gap-3">
+              {/* Action Buttons: Email Me, LinkedIn, GitHub */}
+              <div className="mt-6 space-y-3">
                 <a
-                  href={profileConfig.socialLinks.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-800 bg-slate-900/90 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:-translate-y-0.5 hover:border-cyan-400/60 hover:bg-cyan-500/10 hover:text-cyan-200 hover:shadow-[0_0_20px_-4px_rgba(56,189,248,0.4)] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  href={mailtoFallbackHref}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 px-4 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-blue-500/20 hover:-translate-y-0.5 hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
                 >
-                  <Linkedin className="h-4 w-4" aria-hidden="true" />
-                  <span>LinkedIn</span>
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <span>Email Me</span>
                 </a>
-                <a
-                  href={profileConfig.socialLinks.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-800 bg-slate-900/90 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:-translate-y-0.5 hover:border-emerald-400/60 hover:bg-emerald-500/10 hover:text-emerald-200 hover:shadow-[0_0_20px_-4px_rgba(16,185,129,0.4)] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
-                >
-                  <Github className="h-4 w-4" aria-hidden="true" />
-                  <span>GitHub</span>
-                </a>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <a
+                    href={profileConfig.socialLinks.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:-translate-y-0.5 hover:border-sky-400/60 hover:bg-sky-500/10 hover:text-sky-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                  >
+                    <Linkedin className="h-4 w-4" aria-hidden="true" />
+                    <span>LinkedIn Profile</span>
+                    <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
+                  </a>
+
+                  <a
+                    href={profileConfig.socialLinks.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:-translate-y-0.5 hover:border-blue-400/60 hover:bg-blue-500/10 hover:text-blue-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                  >
+                    <Github className="h-4 w-4" aria-hidden="true" />
+                    <span>GitHub Profile</span>
+                    <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
             </div>
           </motion.div>
 
-          {/* Contact Form */}
+          {/* Optional Server-Backed Message Form */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: 0.08 }}
+            transition={{ duration: 0.4, delay: 0.06 }}
             className="soc-glass rounded-2xl p-6 sm:p-8 lg:col-span-7"
           >
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -302,7 +297,7 @@ export function ContactSection() {
                     onChange={handleChange}
                     placeholder="Your full name"
                     aria-invalid={Boolean(errors.name)}
-                    className="w-full rounded-xl border border-slate-800 bg-[#070c16] px-4 py-3 text-sm text-slate-100 placeholder:text-slate-600 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20"
+                    className="w-full rounded-xl border border-slate-800 bg-[#070f1d] px-4 py-3 text-sm text-slate-100 placeholder:text-slate-600 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20"
                   />
                   {errors.name && (
                     <p className="mt-1.5 text-xs text-rose-400" role="alert">
@@ -327,7 +322,7 @@ export function ContactSection() {
                     onChange={handleChange}
                     placeholder="you@example.com"
                     aria-invalid={Boolean(errors.email)}
-                    className="w-full rounded-xl border border-slate-800 bg-[#070c16] px-4 py-3 text-sm text-slate-100 placeholder:text-slate-600 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20"
+                    className="w-full rounded-xl border border-slate-800 bg-[#070f1d] px-4 py-3 text-sm text-slate-100 placeholder:text-slate-600 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20"
                   />
                   {errors.email && (
                     <p className="mt-1.5 text-xs text-rose-400" role="alert">
@@ -351,9 +346,9 @@ export function ContactSection() {
                   required
                   value={form.subject}
                   onChange={handleChange}
-                  placeholder="Internship inquiry, collaboration, or project discussion"
+                  placeholder="Internship inquiry, security project, or collaboration"
                   aria-invalid={Boolean(errors.subject)}
-                  className="w-full rounded-xl border border-slate-800 bg-[#070c16] px-4 py-3 text-sm text-slate-100 placeholder:text-slate-600 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20"
+                  className="w-full rounded-xl border border-slate-800 bg-[#070f1d] px-4 py-3 text-sm text-slate-100 placeholder:text-slate-600 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20"
                 />
                 {errors.subject && (
                   <p className="mt-1.5 text-xs text-rose-400" role="alert">
@@ -372,13 +367,13 @@ export function ContactSection() {
                 <textarea
                   id="contact-message"
                   name="message"
-                  rows={5}
+                  rows={4}
                   required
                   value={form.message}
                   onChange={handleChange}
                   placeholder="Write your message here..."
                   aria-invalid={Boolean(errors.message)}
-                  className="w-full resize-y rounded-xl border border-slate-800 bg-[#070c16] px-4 py-3 text-sm text-slate-100 placeholder:text-slate-600 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20"
+                  className="w-full resize-y rounded-xl border border-slate-800 bg-[#070f1d] px-4 py-3 text-sm text-slate-100 placeholder:text-slate-600 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20"
                 />
                 {errors.message && (
                   <p className="mt-1.5 text-xs text-rose-400" role="alert">
@@ -387,7 +382,7 @@ export function ContactSection() {
                 )}
               </div>
 
-              {/* Submission Status */}
+              {/* Honest Submission Feedback */}
               {status.state === 'success' && (
                 <div
                   role="status"
@@ -410,10 +405,10 @@ export function ContactSection() {
                   <div className="pl-6">
                     <a
                       href={mailtoFallbackHref}
-                      className="inline-flex items-center gap-1.5 font-mono text-xs text-cyan-300 underline underline-offset-4 hover:text-cyan-200"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs text-sky-300 underline underline-offset-4 hover:text-sky-200"
                     >
                       <Mail className="h-3.5 w-3.5" />
-                      <span>Open direct email client instead</span>
+                      <span>Send directly via your email client</span>
                     </a>
                   </div>
                 </div>
@@ -421,18 +416,20 @@ export function ContactSection() {
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                 <p className="font-mono text-[11px] text-slate-500">
-                  Delivered securely via <code className="text-slate-400">/api/contact</code>
+                  Submits to <code className="text-slate-400">/api/contact</code> (requires{' '}
+                  <code className="text-slate-400">RESEND_API_KEY</code> or{' '}
+                  <code className="text-slate-400">SMTP_*</code> in Vercel env).
                 </p>
 
                 <button
                   type="submit"
                   disabled={status.state === 'submitting'}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/25 hover:-translate-y-0.5 hover:shadow-[0_0_26px_-4px_rgba(56,189,248,0.55)] hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-65 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                  className="inline-flex items-center gap-2 rounded-xl border border-sky-400/40 bg-sky-500/15 px-6 py-3 text-sm font-semibold text-sky-200 hover:-translate-y-0.5 hover:bg-sky-500/25 disabled:cursor-not-allowed disabled:opacity-65 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
                 >
                   {status.state === 'submitting' ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                      <span>Transmitting...</span>
+                      <span>Sending...</span>
                     </>
                   ) : (
                     <>

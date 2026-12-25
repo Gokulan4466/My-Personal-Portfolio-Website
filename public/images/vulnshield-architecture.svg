@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="vsBg" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060D1A"/>
+      <stop offset="100%" stop-color="#0B172A"/>
+    </linearGradient>
+    <pattern id="vsGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1E293B" stroke-width="0.6" stroke-opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="540" fill="url(#vsBg)"/>
+  <rect width="960" height="540" fill="url(#vsGrid)"/>
+
+  <!-- Header Bar -->
+  <rect x="40" y="32" width="880" height="476" rx="16" fill="#07101F" stroke="#1E2D48" stroke-width="1.5"/>
+  <rect x="40" y="32" width="880" height="46" rx="16" fill="#0B1629"/>
+  <circle cx="68" cy="55" r="5" fill="#38BDF8" fill-opacity="0.8"/>
+  <circle cx="86" cy="55" r="5" fill="#3B82F6" fill-opacity="0.8"/>
+  <circle cx="104" cy="55" r="5" fill="#10B981" fill-opacity="0.8"/>
+  <text x="128" y="59" fill="#E2E8F0" font-family="monospace" font-size="13" font-weight="700">VULNSHIELD AI // SYSTEM ARCHITECTURE &amp; TRIAGE WORKSPACE</text>
+  <rect x="708" y="43" width="192" height="24" rx="12" fill="#0E223D" stroke="#38BDF8" stroke-opacity="0.4"/>
+  <text x="804" y="59" text-anchor="middle" fill="#7DD3FC" font-family="monospace" font-size="10.5">CONCEPT &amp; ARCHITECTURE VIEW</text>
+
+  <!-- Layer 1: Ingestion & Normalization -->
+  <rect x="68" y="106" width="248" height="172" rx="12" fill="#0B162A" stroke="#1E3A5F"/>
+  <text x="88" y="134" fill="#38BDF8" font-family="monospace" font-size="11" font-weight="700">01 // INGESTION &amp; NORMALIZATION</text>
+  <rect x="88" y="152" width="208" height="30" rx="6" fill="#081120" stroke="#1E293B"/>
+  <text x="100" y="171" fill="#CBD5E1" font-family="sans-serif" font-size="12">Scanner &amp; CVE Feed Ingestion</text>
+  <rect x="88" y="192" width="208" height="30" rx="6" fill="#081120" stroke="#1E293B"/>
+  <text x="100" y="211" fill="#CBD5E1" font-family="sans-serif" font-size="12">Schema Normalization &amp; Dedup</text>
+  <rect x="88" y="232" width="208" height="30" rx="6" fill="#081120" stroke="#1E293B"/>
+  <text x="100" y="251" fill="#94A3B8" font-family="monospace" font-size="11">FastAPI · Celery · Redis</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M322 192H352" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 3"/>
+  <polygon points="354,192 346,187 346,197" fill="#38BDF8"/>
+
+  <!-- Layer 2: Risk Scoring & Intelligence -->
+  <rect x="358" y="106" width="256" height="172" rx="12" fill="#0B162A" stroke="#2563EB" stroke-opacity="0.7"/>
+  <text x="378" y="134" fill="#60A5FA" font-family="monospace" font-size="11" font-weight="700">02 // RISK &amp; PRIORITIZATION</text>
+  <rect x="378" y="152" width="216" height="30" rx="6" fill="#081120" stroke="#1E293B"/>
+  <text x="390" y="171" fill="#CBD5E1" font-family="sans-serif" font-size="12">CVSS Severity + EPSS + KEV Model</text>
+  <rect x="378" y="192" width="216" height="30" rx="6" fill="#081120" stroke="#1E293B"/>
+  <text x="390" y="211" fill="#CBD5E1" font-family="sans-serif" font-size="12">Risk Score Explanation &amp; Triage</text>
+  <rect x="378" y="232" width="216" height="30" rx="6" fill="#081120" stroke="#1E293B"/>
+  <text x="390" y="251" fill="#94A3B8" font-family="monospace" font-size="11">AI Remediation &amp; False-Positive Assist</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M620 192H650" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 3"/>
+  <polygon points="652,192 644,187 644,197" fill="#38BDF8"/>
+
+  <!-- Layer 3: Data & Search Stores -->
+  <rect x="656" y="106" width="236" height="172" rx="12" fill="#0B162A" stroke="#1E3A5F"/>
+  <text x="676" y="134" fill="#38BDF8" font-family="monospace" font-size="11" font-weight="700">03 // DATA &amp; SEARCH LAYER</text>
+  <rect x="676" y="152" width="196" height="30" rx="6" fill="#081120" stroke="#1E293B"/>
+  <text x="688" y="171" fill="#CBD5E1" font-family="monospace" font-size="11.5">PostgreSQL (Core Records)</text>
+  <rect x="676" y="192" width="196" height="30" rx="6" fill="#081120" stroke="#1E293B"/>
+  <text x="688" y="211" fill="#CBD5E1" font-family="monospace" font-size="11.5">Neo4j (Asset / Attack Graph)</text>
+  <rect x="676" y="232" width="196" height="30" rx="6" fill="#081120" stroke="#1E293B"/>
+  <text x="688" y="251" fill="#CBD5E1" font-family="monospace" font-size="11.5">Elasticsearch (Fast Query)</text>
+
+  <!-- Layer 4: Dashboard Preview -->
+  <rect x="68" y="302" width="824" height="178" rx="12" fill="#091324" stroke="#1E2D48"/>
+  <text x="88" y="330" fill="#E2E8F0" font-family="monospace" font-size="12" font-weight="700">04 // REACT + VITE + TAILWIND VULNERABILITY DASHBOARD</text>
+
+  <!-- Dashboard Metric Mock Blocks (non-fabricated labels) -->
+  <rect x="88" y="348" width="186" height="110" rx="8" fill="#0C192E" stroke="#1E293B"/>
+  <text x="104" y="374" fill="#38BDF8" font-family="monospace" font-size="10.5">CVE TRACKING</text>
+  <text x="104" y="398" fill="#CBD5E1" font-family="sans-serif" font-size="12">Deduplicated Findings</text>
+  <rect x="104" y="416" width="150" height="8" rx="4" fill="#1E293B"/>
+  <rect x="104" y="416" width="112" height="8" rx="4" fill="#38BDF8" fill-opacity="0.7"/>
+  <rect x="104" y="434" width="120" height="8" rx="4" fill="#1E293B"/>
+
+  <rect x="292" y="348" width="186" height="110" rx="8" fill="#0C192E" stroke="#1E293B"/>
+  <text x="308" y="374" fill="#60A5FA" font-family="monospace" font-size="10.5">PRIORITIZATION</text>
+  <text x="308" y="398" fill="#CBD5E1" font-family="sans-serif" font-size="12">CVSS + EPSS + KEV</text>
+  <rect x="308" y="416" width="150" height="8" rx="4" fill="#1E293B"/>
+  <rect x="308" y="416" width="130" height="8" rx="4" fill="#3B82F6" fill-opacity="0.75"/>
+  <rect x="308" y="434" width="108" height="8" rx="4" fill="#1E293B"/>
+
+  <rect x="496" y="348" width="186" height="110" rx="8" fill="#0C192E" stroke="#1E293B"/>
+  <text x="512" y="374" fill="#38BDF8" font-family="monospace" font-size="10.5">SEARCH &amp; FILTER</text>
+  <text x="512" y="398" fill="#CBD5E1" font-family="sans-serif" font-size="12">Severity, Asset &amp; Status</text>
+  <rect x="512" y="416" width="150" height="8" rx="4" fill="#1E293B"/>
+  <rect x="512" y="416" width="96" height="8" rx="4" fill="#38BDF8" fill-opacity="0.65"/>
+  <rect x="512" y="434" width="132" height="8" rx="4" fill="#1E293B"/>
+
+  <rect x="700" y="348" width="172" height="110" rx="8" fill="#0C192E" stroke="#1E293B"/>
+  <text x="716" y="374" fill="#10B981" font-family="monospace" font-size="10.5">REPORTING &amp; AI</text>
+  <text x="716" y="398" fill="#CBD5E1" font-family="sans-serif" font-size="12">Remediation &amp; Triage</text>
+  <rect x="716" y="416" width="140" height="8" rx="4" fill="#1E293B"/>
+  <rect x="716" y="416" width="104" height="8" rx="4" fill="#10B981" fill-opacity="0.65"/>
+  <rect x="716" y="434" width="88" height="8" rx="4" fill="#1E293B"/>
+</svg>

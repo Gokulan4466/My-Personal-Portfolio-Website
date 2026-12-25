@@ -6,25 +6,25 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative z-10 border-t border-cyan-500/15 bg-[#030712]/95">
+    <footer className="relative z-10 border-t border-slate-800/80 bg-[#050a14]/95">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-3">
           {/* Identity */}
           <div className="space-y-3">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-500/30 bg-slate-900 text-cyan-300">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-sky-400/30 bg-slate-900 text-sky-300">
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               </span>
-              <span className="font-display text-base font-bold tracking-wider text-slate-100">
-                {profileConfig.heroName}
+              <span className="font-display text-base font-bold tracking-wide text-slate-100">
+                {profileConfig.fullName}
               </span>
             </div>
             <p className="max-w-xs text-sm leading-relaxed text-slate-400">
-              {profileConfig.professionalTitle}. Building technical depth in ethical hacking,
-              vulnerability assessment, and defensive security.
+              {profileConfig.professionalTitle}. Focused on vulnerability assessment, security
+              analysis, and secure system development.
             </p>
             <div className="flex items-center gap-2 text-xs text-slate-400">
-              <MapPin className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+              <MapPin className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
               <span>{profileConfig.contact.location}</span>
             </div>
           </div>
@@ -39,19 +39,27 @@ export function Footer() {
                 <li key={item.id}>
                   <a
                     href={item.href}
-                    className="text-slate-400 transition hover:text-cyan-300 focus:outline-none focus-visible:text-cyan-300"
+                    className="text-slate-400 transition hover:text-sky-300 focus:outline-none focus-visible:text-sky-300"
                   >
                     {item.label}
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href="#terminal"
+                  className="text-slate-400 transition hover:text-sky-300 focus:outline-none focus-visible:text-sky-300"
+                >
+                  CLI Explorer
+                </a>
+              </li>
             </ul>
           </div>
 
           {/* Connect */}
           <div>
             <h3 className="mb-3 font-mono text-xs font-semibold uppercase tracking-widest text-slate-300">
-              Secure Channels
+              Connect
             </h3>
             <div className="flex items-center gap-3">
               <a
@@ -59,7 +67,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/80 text-slate-300 transition hover:border-cyan-500/40 hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/80 text-slate-300 transition hover:border-sky-400/50 hover:text-sky-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
               >
                 <Github className="h-4 w-4" />
               </a>
@@ -68,14 +76,14 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/80 text-slate-300 transition hover:border-cyan-500/40 hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/80 text-slate-300 transition hover:border-sky-400/50 hover:text-sky-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
               >
                 <Linkedin className="h-4 w-4" />
               </a>
               <a
                 href={profileConfig.socialLinks.email}
                 aria-label="Send email to Gokulan V"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/80 text-slate-300 transition hover:border-emerald-500/40 hover:text-emerald-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/80 text-slate-300 transition hover:border-blue-400/50 hover:text-blue-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
               >
                 <Mail className="h-4 w-4" />
               </a>
@@ -91,7 +99,7 @@ export function Footer() {
             &copy; {year} {profileConfig.fullName}. All rights reserved.
           </p>
           <p className="font-mono text-[11px] text-slate-500">
-            Built with React · TypeScript · Tailwind CSS · Secured for Defense
+            React · TypeScript · Tailwind CSS
           </p>
         </div>
       </div>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="slotBg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060D1A"/>
+      <stop offset="100%" stop-color="#0B1628"/>
+    </linearGradient>
+    <pattern id="slotGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1E293B" stroke-width="0.6" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#slotBg)"/>
+  <rect width="800" height="450" fill="url(#slotGrid)"/>
+  <rect x="44" y="40" width="712" height="370" rx="14" fill="#07101F" stroke="#1E2D48" stroke-width="1.5"/>
+  <text x="400" y="198" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="15" font-weight="700">EDITABLE SECURITY PROJECT SLOT</text>
+  <text x="400" y="232" text-anchor="middle" fill="#94A3B8" font-family="sans-serif" font-size="14">Add your verified project screenshot, repository link, and write-up</text>
+  <text x="400" y="260" text-anchor="middle" fill="#64748B" font-family="monospace" font-size="12">src/data/projects.ts</text>
+</svg>

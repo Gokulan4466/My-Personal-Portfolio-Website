@@ -1,5 +1,16 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { handleContactSubmission } from '../server/contactHandler.js';
+
+interface VercelRequest {
+  method?: string;
+  body?: unknown;
+}
+
+interface VercelResponse {
+  setHeader(name: string, value: string): void;
+  status(code: number): {
+    json(body: unknown): unknown;
+  };
+}
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {

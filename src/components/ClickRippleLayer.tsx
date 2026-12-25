@@ -40,7 +40,7 @@ export function ClickRippleLayer() {
       const originY = event.clientY - rect.top;
       const maxX = Math.max(originX, rect.width - originX);
       const maxY = Math.max(originY, rect.height - originY);
-      const diameter = Math.hypot(maxX, maxY) * 2.1;
+      const diameter = Math.hypot(maxX, maxY) * 2.05;
 
       const id = nextId++;
       const instance: RippleInstance = {
@@ -55,12 +55,12 @@ export function ClickRippleLayer() {
         diameter,
       };
 
-      setRipples((prev) => [...prev.slice(-6), instance]);
+      setRipples((prev) => [...prev.slice(-5), instance]);
 
       const timeoutId = window.setTimeout(() => {
         timeouts.delete(timeoutId);
         setRipples((prev) => prev.filter((item) => item.id !== id));
-      }, 520);
+      }, 460);
 
       timeouts.add(timeoutId);
     };

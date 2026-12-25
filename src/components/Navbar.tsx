@@ -48,13 +48,13 @@ export function Navbar({ onNavigateHome }: NavbarProps) {
     <header
       className={`sticky top-0 z-40 w-full transition-all duration-300 ${
         scrolled
-          ? 'border-b border-cyan-500/15 bg-[#040812]/88 backdrop-blur-xl shadow-lg shadow-black/40'
-          : 'border-b border-transparent bg-[#040812]/60 backdrop-blur-md'
+          ? 'border-b border-slate-800/80 bg-[#060b16]/90 backdrop-blur-xl shadow-lg shadow-black/35'
+          : 'border-b border-transparent bg-[#060b16]/65 backdrop-blur-md'
       }`}
     >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-cyan-500 focus:px-4 focus:py-2 focus:font-semibold focus:text-slate-950"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-sky-500 focus:px-4 focus:py-2 focus:font-semibold focus:text-slate-950"
       >
         Skip to main content
       </a>
@@ -67,23 +67,23 @@ export function Navbar({ onNavigateHome }: NavbarProps) {
         <a
           href="#hero"
           onClick={() => handleLinkClick('hero', '#hero')}
-          className="group flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          className="group flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-500/35 bg-slate-900/90 text-cyan-300 transition group-hover:border-emerald-400/60 group-hover:text-emerald-300">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-sky-400/35 bg-slate-900/90 text-sky-300 transition group-hover:border-sky-400/70">
             <ShieldCheck className="h-5 w-5" aria-hidden="true" />
           </span>
           <div className="flex flex-col">
-            <span className="font-display text-sm font-bold tracking-wider text-slate-100 sm:text-base">
+            <span className="font-display text-sm font-bold tracking-wide text-slate-100 sm:text-base">
               {profileConfig.heroName}
             </span>
-            <span className="font-mono text-[10px] uppercase tracking-widest text-emerald-400/90">
-              SEC // PORTFOLIO
+            <span className="font-mono text-[10px] uppercase tracking-widest text-sky-400/90">
+              Cybersecurity Portfolio
             </span>
           </div>
         </a>
 
         {/* Desktop Links */}
-        <div className="hidden items-center gap-1 rounded-2xl border border-slate-800/70 bg-slate-950/50 p-1 backdrop-blur-md lg:flex">
+        <div className="hidden items-center gap-1 rounded-2xl border border-slate-800/80 bg-[#070f1d]/75 p-1 backdrop-blur-md lg:flex">
           {navigationItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -91,9 +91,9 @@ export function Navbar({ onNavigateHome }: NavbarProps) {
                 key={item.id}
                 href={item.href}
                 onClick={() => handleLinkClick(item.id, item.href)}
-                className={`relative rounded-xl px-4 py-1.5 text-sm font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                className={`relative rounded-xl px-3.5 py-1.5 text-sm font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
                   isActive
-                    ? 'text-cyan-200'
+                    ? 'text-sky-200'
                     : 'text-slate-300 hover:bg-slate-800/50 hover:text-white'
                 }`}
               >
@@ -105,7 +105,7 @@ export function Navbar({ onNavigateHome }: NavbarProps) {
                         ? { duration: 0 }
                         : { type: 'spring', stiffness: 420, damping: 32 }
                     }
-                    className="absolute inset-0 rounded-xl border border-cyan-400/35 bg-gradient-to-r from-cyan-500/18 to-emerald-500/14 shadow-[0_0_20px_-4px_rgba(34,211,238,0.38)]"
+                    className="absolute inset-0 rounded-xl border border-sky-400/35 bg-sky-500/15"
                     aria-hidden="true"
                   />
                 )}
@@ -115,12 +115,13 @@ export function Navbar({ onNavigateHome }: NavbarProps) {
           })}
         </div>
 
-        {/* Desktop CTA & Mobile Toggle */}
+        {/* Desktop Resume CTA & Mobile Toggle */}
         <div className="flex items-center gap-3">
           <a
             href={profileConfig.assets.resumeUrl}
             download={profileConfig.assets.resumeFileName}
-            className="hidden items-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/12 px-4 py-2 font-mono text-xs font-semibold text-emerald-300 hover:-translate-y-0.5 hover:border-emerald-400/80 hover:bg-emerald-500/20 hover:shadow-[0_0_20px_-4px_rgba(16,185,129,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 sm:inline-flex"
+            title={profileConfig.assets.resumePlaceholderNote}
+            className="hidden items-center gap-2 rounded-xl border border-sky-400/35 bg-sky-500/10 px-4 py-2 font-mono text-xs font-semibold text-sky-200 hover:-translate-y-0.5 hover:border-sky-400/70 hover:bg-sky-500/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:inline-flex"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Resume</span>
@@ -132,7 +133,7 @@ export function Navbar({ onNavigateHome }: NavbarProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/80 text-slate-200 transition hover:border-cyan-500/40 hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/80 text-slate-200 transition hover:border-sky-400/50 hover:text-sky-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -148,7 +149,7 @@ export function Navbar({ onNavigateHome }: NavbarProps) {
             animate={{ opacity: 1, height: 'auto' }}
             exit={prefersReducedMotion ? undefined : { opacity: 0, height: 0 }}
             transition={{ duration: 0.22 }}
-            className="overflow-hidden border-t border-cyan-500/15 bg-[#050b18]/95 backdrop-blur-xl lg:hidden"
+            className="overflow-hidden border-t border-slate-800/80 bg-[#060b16]/95 backdrop-blur-xl lg:hidden"
           >
             <div className="space-y-1 px-4 py-4">
               {navigationItems.map((item) => {
@@ -160,7 +161,7 @@ export function Navbar({ onNavigateHome }: NavbarProps) {
                     onClick={() => handleLinkClick(item.id, item.href)}
                     className={`flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium transition ${
                       isActive
-                        ? 'border border-cyan-400/40 bg-gradient-to-r from-cyan-500/18 to-emerald-500/12 text-cyan-200 shadow-[0_0_18px_-4px_rgba(56,189,248,0.35)]'
+                        ? 'border border-sky-400/40 bg-sky-500/15 text-sky-200'
                         : 'text-slate-300 hover:bg-slate-800/70 hover:text-white'
                     }`}
                   >
@@ -175,10 +176,10 @@ export function Navbar({ onNavigateHome }: NavbarProps) {
                   href={profileConfig.assets.resumeUrl}
                   download={profileConfig.assets.resumeFileName}
                   onClick={() => setMobileOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-2.5 font-mono text-xs font-semibold text-emerald-300"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-sky-400/35 bg-sky-500/15 px-4 py-2.5 font-mono text-xs font-semibold text-sky-200"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
-                  <span>Download Resume</span>
+                  <span>Download My Resume</span>
                 </a>
               </div>
             </div>
